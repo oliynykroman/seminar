@@ -1,6 +1,7 @@
 import Fastify from 'fastify';
 import { healthResponseSchema } from '@seminar/shared';
 import { openDatabase } from './db/index.js';
+import { registerCatalog } from './catalog.js';
 
 export function buildApp(options: { databasePath: string; logger?: boolean }) {
   const database = openDatabase(options.databasePath);
@@ -10,5 +11,6 @@ export function buildApp(options: { databasePath: string; logger?: boolean }) {
     database.sqlite.prepare('SELECT 1').get();
     return healthResponseSchema.parse({ status: 'ok' });
   });
+  registerCatalog(app, database.sqlite);
   return app;
 }

@@ -21,7 +21,8 @@
     "db:migrate": "npm run db:migrate -w @seminar/server",
     "android:sync": "npm run build -w @seminar/shared && npm run build -w @seminar/client && npm run android:sync -w @seminar/client",
     "android:debug": "npm run android:sync && cd apps/client/android && ./gradlew assembleDebug",
-    "start": "npm run start -w @seminar/server"
+    "start": "npm run start -w @seminar/server",
+    "db:seed": "npm run db:seed -w @seminar/server"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
