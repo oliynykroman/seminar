@@ -10,7 +10,8 @@
     "start": "node dist/index.js",
     "test": "tsx --test test/*.test.ts",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx src/migrate.ts"
+    "db:migrate": "tsx src/migrate.ts",
+    "db:seed": "tsx src/seed.ts"
   },
   "dependencies": {
     "@seminar/shared": "*",
