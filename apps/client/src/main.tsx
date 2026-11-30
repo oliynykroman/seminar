@@ -6,6 +6,7 @@ import {
   cheatsheetsResponseSchema,
   cheatsheetResponseSchema,
 } from '@seminar/shared';
+import { fetchCatalogResource } from './catalog-api';
 import './style.css';
 
 type Resource<T> = { key: string; data: T | null; error: string | null };
@@ -18,7 +19,7 @@ function useResource<T>(url: string | null, schema: { parse(value: unknown): T }
     if (!url) return;
     const controller = new AbortController();
     let active = true;
-    void fetch(url, { signal: controller.signal })
+    void fetchCatalogResource(url, controller.signal)
       .then(async (response) => {
         if (!response.ok) {
           throw new Error(response.status === 404

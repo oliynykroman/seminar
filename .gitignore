@@ -23,3 +23,6 @@ apps/client/android/app/src/main/assets/public/
 apps/client/android/app/src/main/assets/capacitor.config.json
 apps/client/android/app/src/main/assets/capacitor.plugins.json
 apps/client/android/capacitor-cordova-android-plugins/
+
+# Build-time public snapshot; generated from published records only.
+apps/client/public/catalog.json
